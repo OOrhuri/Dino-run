@@ -22,3 +22,10 @@ Controls: jump button / tap the screen / Space or ↑ — duck: ↓ button or ke
 - Same rules, physics and race rooms as the ordinary game (2D and 3D players can race together). Only the drawing is different (three.js).
 - `3d/index.html`, `3d/gfx.js` and `tabodi/3d/index.html` are generated. Edit `3d/src/` (or the original `index.html`), then `cd 3d/src && npm i && npm run build`.
 - Slow phones drop to lighter graphics by themselves. To force a level: `?q=2` (full), `?q=1`, `?q=0` (light).
+
+## קארטושקעס! (Kartoshkes)
+
+- https://oorhuri.github.io/Dino-run/kartoshkes/ : a 3D over-the-shoulder potato shooter. 4 heroes, 4 worlds, 8 levels, 4 bosses.
+- To replace the computer voice, add your recording as `kartoshkes/my-shout.mp3`. The game picks it up by itself.
+- Keyboard: arrows or A/D to move, Space to jump, F to fire, E for the mega potato, P to pause.
+- Sources are in `kartoshkes/src/` (`npm i && npm run build` makes `kartoshkes/game.js`).
