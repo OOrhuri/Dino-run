@@ -4,15 +4,16 @@ import { S, CY, CO, BX, CA, TO, paint, shade, merge, detail } from '../../3d/src
 import { liquidMat } from '../../3d/src/world.js';
 import { blobby, mv, C } from './veg.js';
 import { FOOD, seg3 } from './food.js';
+import { roadMat, normalTex } from './materials.js';
 const PI = Math.PI; export const L = 132, HALF = 6.4;
 const rng = a => () => { a |= 0; a = a + 0x6D2B79F5 | 0; let t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; };
 const glow = (c, k) => C(c).multiplyScalar(k), arr = (n, f) => Array.from({ length: n }, (_, i) => f(i));
 
 export const WORLDS = [
-  { id: 'park', name: 'גן השעשועים', top: '#1f7fe6', mid: '#86cdfb', low: '#fff1d0', sun: [-0.4, 0.7, 0.55], sunCol: '#fff0cf', sunI: 3.2, hemi: ['#d8eeff', '#8fae5a', 1.0], env: 0.5, fog: ['#cfe9f8', 48, 122], rim: '#cfe8ff', bloom: 0.18, side: '#74bf45', amb: 'leaf', boss: 'cabbage', bossName: 'המלך כרוב' },
-  { id: 'table', name: 'שולחן ארוחת הבוקר', top: '#ffd9a0', mid: '#ffc98a', low: '#fff0d6', sun: [-0.4, 0.6, -0.6], sunCol: '#ffe9c4', sunI: 3.0, hemi: ['#fff0dc', '#b07a5a', 0.95], env: 0.45, fog: ['#ffdcae', 48, 122], rim: '#ffe2b8', bloom: 0.2, side: '#f3ead9', amb: 'steam', boss: 'beet', bossName: 'סלק הזועם' },
-  { id: 'ice', name: 'ארץ הגלידה', top: '#6a7bea', mid: '#ffb3dc', low: '#fff0dc', sun: [-0.5, 0.65, 0.5], sunCol: '#fff0ee', sunI: 2.6, hemi: ['#ffe2f4', '#8fa6e0', 0.95], env: 0.45, fog: ['#ffc9e4', 42, 116], rim: '#ffd9f2', bloom: 0.3, side: '#ffd3e6', amb: 'sprinkle', boss: 'broccoli', bossName: 'ברוקולי ענק', liquid: ['#ff8fbf', '#fff0f8', 0.15] },
-  { id: 'choc', name: 'הר השוקולד', top: '#1c1040', mid: '#7a2f7a', low: '#ff9f5a', sun: [-0.5, 0.55, -0.6], sunCol: '#ffe4cc', sunI: 3.3, hemi: ['#e8b8ff', '#c08a70', 2.2], env: 0.7, fog: ['#b4668c', 40, 114], rim: '#ffb07a', bloom: 0.42, side: '#7a4426', amb: 'firefly', boss: 'pumpkin', bossName: 'הדלעת הגדולה', liquid: ['#4a200c', '#b0683a', 0.1], stars: 0.8 },
+  { id: 'park', name: 'גן השעשועים', top: '#2a78d8', mid: '#8cc8f4', low: '#ffdca0', sun: [0.95, 0.245, -0.2], sunCol: '#ffd9a0', sunI: 4.0, hemi: ['#cfe6ff', '#a8b070', 1.25], env: 0.6, fog: ['#dcdcd0', 62, 132], rim: '#cfe8ff', bloom: 0.18, side: '#74bf45', amb: 'leaf', boss: 'cabbage', bossName: 'המלך כרוב' },
+  { id: 'table', name: 'שולחן ארוחת הבוקר', top: '#ffd9a0', mid: '#ffc98a', low: '#fff0d6', sun: [0.93, 0.245, 0.24], sunCol: '#ffd59a', sunI: 4.2, hemi: ['#fff0dc', '#c89a7a', 1.35], env: 0.55, fog: ['#ffd29a', 60, 130], rim: '#ffe2b8', bloom: 0.2, side: '#f3ead9', amb: 'steam', boss: 'beet', bossName: 'סלק הזועם' },
+  { id: 'ice', name: 'ארץ הגלידה', top: '#6a7bea', mid: '#ffb3dc', low: '#fff0dc', sun: [0.95, 0.245, 0.2], sunCol: '#ffd8b8', sunI: 3.6, hemi: ['#ffe2f4', '#b0b8e8', 1.3], env: 0.55, fog: ['#ffb8dc', 56, 128], rim: '#ffd9f2', bloom: 0.3, side: '#ffd3e6', amb: 'sprinkle', boss: 'broccoli', bossName: 'ברוקולי ענק', liquid: ['#ff8fbf', '#fff0f8', 0.15] },
+  { id: 'choc', name: 'הר השוקולד', top: '#1c1040', mid: '#7a2f7a', low: '#ff9f5a', sun: [0.96, 0.245, -0.17], sunCol: '#ffc48c', sunI: 3.7, hemi: ['#e8b8ff', '#c08a70', 1.7], env: 0.6, fog: ['#a85a80', 52, 126], rim: '#ffb07a', bloom: 0.42, side: '#7a4426', amb: 'firefly', boss: 'pumpkin', bossName: 'הדלעת הגדולה', liquid: ['#4a200c', '#b0683a', 0.1], stars: 0.8 },
 ];
 function canvasTex(n, f, rep = true) { const c = document.createElement('canvas'); c.width = c.height = n; f(c.getContext('2d'), rng(9), (g => (col, a, b, w, h) => { g.fillStyle = col; g.fillRect(a, b, w, h); })(c.getContext('2d'))); const t = new THREE.CanvasTexture(c); if (rep) t.wrapS = t.wrapT = THREE.RepeatWrapping; t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 8; return t; }
 const roadTex = id => canvasTex(512, (x, r, f) => {
@@ -78,7 +79,7 @@ export function obstacles(id) {
 export function buildWorld(w, mats, density) {
   const id = w.id, root = new THREE.Group(), trash = [], r = rng(id.length * 91 + 3), chunks = [new THREE.Group(), new THREE.Group()]; root.add(...chunks);
   const plane = (lx, lz, mat, y, z = 0) => { const g = new THREE.PlaneGeometry(lx, lz, 66, 1); g.rotateX(-PI / 2); trash.push(g, mat); chunks.forEach(c => { const m = new THREE.Mesh(g, mat); m.position.set(0, y, z); m.receiveShadow = true; c.add(m); }); };
-  const rt = roadTex(id), rep = id === 'park' ? 10 : 13.6; rt.repeat.set(L / rep, 14.4 / rep); trash.push(rt); plane(L, HALF * 2 + 1.6, mats.make({ map: rt, bumpMap: rt, bumpScale: id === 'table' ? 0.2 : 1.4, roughness: id === 'choc' ? 0.32 : 0.75 }), 0.01);
+  const rt = roadTex(id), nt = normalTex(rt.image, { park: 2.2, table: 0.0, ice: 2.0, choc: 2.6 }[id]), rep = id === 'park' ? 10 : 13.6; rt.repeat.set(L / rep, 14.4 / rep); nt.repeat.copy(rt.repeat); trash.push(rt, nt); plane(L, HALF * 2 + 1.6, roadMat({ map: rt, normalMap: nt, L, ...{ park: { dry: 0.85, puddle: ['#4a4038', 0.5], amount: 0.62 }, table: { dry: 0.88, puddle: ['#8a3c08', 0.86], amount: 0.56 }, ice: { dry: 0.8, puddle: ['#ff8fbf', 0.85], amount: 0.6 }, choc: { dry: 0.55, puddle: ['#2e1206', 0.88], amount: 0.62 } }[id] }), 0.01);
   plane(L, w.liquid ? HALF * 2 + 9 : 100, mats.make({ color: w.side, roughness: id === 'choc' ? 0.4 : 0.8 }), -0.06);
   if (w.liquid) { const lm = liquidMat('.0008'), u = lm.uniforms, g = new THREE.PlaneGeometry(320, 110, 90, 24); g.rotateX(-PI / 2); u.a.value.set(w.liquid[0]); u.b.value.set(w.liquid[1]); u.k.value = w.liquid[2]; u.fc.value.set(w.fog[0]); u.fn.value = w.fog[1]; u.ff.value = w.fog[2]; const m = new THREE.Mesh(g, lm); m.position.y = -0.35; root.add(m); root.liq = lm; trash.push(g, lm); }
   if (id === 'park') { // the purple fence from the playground
@@ -90,9 +91,9 @@ export function buildWorld(w, mats, density) {
     const n = Math.max(1, Math.round(it.n * (it.n > 15 ? density : 1))), list = [];
     for (let i = 0; i < n; i++) { let x, z, s, tr = 0; const R0 = it.near > 2 ? 2.8 : 1.1; do { x = (r() - 0.5) * L; s = it.s[0] + r() * (it.s[1] - it.s[0]); z = (r() < 0.5 ? -1 : 1) * (HALF + 0.6 + it.near + r() * (it.far - it.near)); } while (tr++ < 60 && ((id === 'park' && Math.abs(Math.abs(z) - HALF - 13.5) < 3) || (n < 20 && used.some(u => Math.hypot(u[0] - x, u[1] - z) < (u[2] + R0) * 1.05)))); if (n < 20) used.push([x, z, R0]);
       d.position.set(x, w.liquid && Math.abs(z) > HALF + 4.5 ? -0.3 : -0.03, z); d.rotation.set(0, it.face ? (z > 0 ? -PI / 2 : PI / 2) + (r() - 0.5) * 0.4 : r() * 6.28, 0); d.scale.setScalar(s); d.updateMatrix(); list.push(d.matrix.clone()); }
-    if (it.solid) { trash.push(it.solid); put(it.solid, mats.prop, list, it.near < 9); } if (it.glow) { trash.push(it.glow); put(it.glow, mats.glow, list, false); }
+    const shiny = id === 'ice' || id === 'choc' || (id === 'park' && it.near >= 4 && it.near <= 6) || (id === 'table' && it.near <= 3); if (it.solid) { trash.push(it.solid); put(it.solid, shiny ? mats.candy : mats.prop, list, it.near < 9); } if (it.glow) { trash.push(it.glow); put(it.glow, mats.glow, list, false); }
   }
-  gt.forEach((l, i) => { if (!l) return; const g = merge(l); trash.push(g); chunks.forEach(c => [-33, 33].forEach(x => { const m = new THREE.Mesh(g, i ? mats.glow : mats.prop); m.position.x = x; m.castShadow = !i; c.add(m); })); });
+  gt.forEach((l, i) => { if (!l) return; const g = merge(l); trash.push(g); chunks.forEach(c => [-33, 33].forEach(x => { const m = new THREE.Mesh(g, i ? mats.glow : mats.candy); m.position.x = x; m.castShadow = !i; c.add(m); })); });
   detail(0.5); const eg = merge({ park: [BX('#e9e2d4', 3.1, 0.35, 0.5, 0, 0.12, 0, 0.1)], table: [BX('#ffffff', 3.3, 0.06, 0.7, 0, 0.05, 0, 0.02), ...arr(6, i => S('#ffffff', 0.3, -1.4 + i * 0.55, 0.04, 0.35, 1, 0.12, 1))], ice: arr(5, i => S(i % 2 ? '#fff6fb' : '#ffc4de', 0.42, -1.35 + i * 0.67, 0.1, 0, 1, 0.8, 1)), choc: [BX('#4a2410', 3.1, 0.5, 0.6, 0, 0.16, 0, 0.14), S('#ffffff', 0.17, 0, 0.45, 0)] }[id]); detail(1); trash.push(eg);
   const ea = []; for (let i = 0; i < 40; i++) for (const s of [-1, 1]) { d.position.set((i + 0.5) / 40 * L - L / 2, 0, s * (HALF + 0.75)); d.rotation.set(0, s > 0 ? 0 : PI, 0); d.scale.setScalar(1); d.updateMatrix(); ea.push(d.matrix.clone()); } put(eg, mats.prop, ea, false);
   // the horizon
@@ -102,5 +103,6 @@ export function buildWorld(w, mats, density) {
     else { const h = (side ? 34 : 18) + q() * 16; l.push(CO(C('#5a2c14').lerp(F, 0.42), 17 + q() * 7, h, x, h / 2 - 12, z, 0, q() * 6, 0, 9), CO(C('#fff0e0').lerp(F, 0.25), 6.6, h * 0.34, x, h - 11.6 - h * 0.17, z, 0, q() * 6, 0, 9)); } }
   for (let i = 0; i < 16; i++) { const a = q() * 6.283, R = 92 + q() * 40, y = 32 + q() * 26, cc = { park: '#ffffff', table: '#fff6e6', ice: ['#ffd9ee', '#d9f6ff', '#fff'][i % 3], choc: '#8a4a7a' }[id]; for (let k = 0; k < 5; k++) l.push(paint(new THREE.SphereGeometry(1, 10, 7), cc, Math.cos(a) * R - Math.sin(a) * (k - 2) * 4, y + (k % 2) * 1.5, Math.sin(a) * R + Math.cos(a) * (k - 2) * 4, 5, 3.2, 5)); }
   detail(1); const g = merge(l); trash.push(g); root.far = new THREE.Mesh(g, mats.far); root.add(root.far);
+  root.traverse(o => { if (o.isMesh && !o.isInstancedMesh && o.geometry.type === 'PlaneGeometry') o.userData.floor = true; });
   return { root, chunks, obs: obstacles(id), dispose() { root.removeFromParent(); trash.forEach(o => o.dispose()); this.obs.low.geo.dispose(); this.obs.tall.geo.dispose(); } };
 }

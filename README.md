@@ -33,6 +33,6 @@ Controls: jump button / tap the screen / Space or ↑ — duck: ↓ button or ke
 
 ## פנקייקים! (Pancakes)
 
-- https://oorhuri.github.io/Dino-run/pancakes/ : throw pancakes, French toast, ice cream, waffles and crepes at vegetables. 5 sweets, 4 worlds, 8 levels, 4 bosses, and an easy mode for small children. Graphics drop by themselves on slow phones; `?q=3` (film look) to `?q=0` (basic) sets a level.
+- https://oorhuri.github.io/Dino-run/pancakes/ : throw pancakes, French toast, ice cream, waffles and crepes at vegetables. 5 sweets, 4 worlds, 8 levels, 4 bosses, and an easy mode for small children. Graphics drop by themselves on slow phones; `?q=4` (everything) to `?q=0` (basic) sets a level.
 - The kids' looks are in `pancakes/src/looks.mjs`, and `pancakes/src/bake.mjs` sculpts them (`npm run bake`, then `npm run build`). Own voice: `pancakes/my-shout.mp3`.
 - Sources are in `pancakes/src/` (`npm i && npm run build` makes `pancakes/game.js`).
