@@ -1,1 +1,1 @@
-{ "private": true, "type": "module", "scripts": { "build": "node build.mjs" }, "devDependencies": { "three": "0.170.0", "esbuild": "*" } }
+{ "private": true, "type": "module", "scripts": { "bake": "node bake.mjs", "build": "node build.mjs" }, "devDependencies": { "three": "0.170.0", "n8ao": "1.9.4", "esbuild": "*" } }
