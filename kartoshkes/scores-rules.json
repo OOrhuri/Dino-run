@@ -1,0 +1,19 @@
+{
+  "rules": {
+    "kart": {
+      ".read": true,
+      ".indexOn": ["s"],
+      "$id": {
+        ".write": "newData.exists() && (!data.exists() || newData.child('s').val() >= data.child('s').val())",
+        ".validate": "$id.matches(/^[a-z0-9]{16}$/) && newData.hasChildren(['n', 'h', 'l', 's', 'c', 't'])",
+        "n": { ".validate": "newData.isString() && newData.val().length > 0 && newData.val().length <= 12" },
+        "h": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 3" },
+        "l": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 8" },
+        "s": { ".validate": "newData.isNumber() && newData.val() >= 0 && newData.val() <= 1000000" },
+        "c": { ".validate": "newData.isNumber() && newData.val() >= 1 && newData.val() <= 100000" },
+        "t": { ".validate": "newData.val() === now" },
+        "$other": { ".validate": false }
+      }
+    }
+  }
+}

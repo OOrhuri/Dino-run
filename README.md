@@ -29,3 +29,4 @@ Controls: jump button / tap the screen / Space or ↑ — duck: ↓ button or ke
 - To replace the computer voice, add your recording as `kartoshkes/my-shout.mp3`. The game picks it up by itself.
 - Keyboard: arrows or A/D to move, Space to jump, F to fire, E for the mega potato, P to pause.
 - Sources are in `kartoshkes/src/` (`npm i && npm run build` makes `kartoshkes/game.js`).
+- High-score table: off until `kartoshkes/scores-config.js` has a Firebase Realtime Database address. The database rules to paste are in `kartoshkes/scores-rules.json`.

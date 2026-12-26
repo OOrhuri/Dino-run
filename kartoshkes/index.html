@@ -36,6 +36,9 @@
   body:not([data-s=PLAY]):not([data-s=INTRO]) :is(.stat, #score, #combo, #pows, .ctl, #pause) { visibility: hidden; } body:not([data-s=MENU]) h1 { display: none; }
   #pz { position: fixed; inset: 0; z-index: 8; background: rgba(40,18,6,.72); display: none; flex-direction: column; gap: 12px; align-items: center; justify-content: center; } .paused #pz { display: flex; } #pz button { width: 240px; }
   #load { position: fixed; inset: 0; z-index: 9; background: #3a2114; display: flex; flex-direction: column; gap: 12px; align-items: center; justify-content: center; font-weight: 800; font-size: 20px; text-align: center; padding: 24px; } #load.off { opacity: 0; pointer-events: none; transition: opacity .5s; } #load a { color: #ffd23f; }
+  .nick { display: flex; gap: 8px; } .nick .alt { flex: none; padding: 0 16px; background: #2f8f4a; } #nick { flex: 1; min-width: 0; height: 50px; box-sizing: border-box; border-radius: 16px; border: 2px solid #ffc23a; background: #fff6e4; color: #3a1c08; font: 700 16px "Rubik", "Heebo", system-ui, sans-serif; text-align: center; -webkit-user-select: text; user-select: text; } #nick::placeholder { color: #7a5a3c; }
+  #tbl { position: fixed; inset: 0; z-index: 8; background: #3a2114; display: none; flex-direction: column; gap: 12px; padding: calc(env(safe-area-inset-top) + 18px) 14px calc(env(safe-area-inset-bottom) + 18px); } .table #tbl { display: flex; } #tbl h2 { margin: 0; text-align: center; font-size: 28px; font-weight: 900; color: #ffd23f; } #rows { flex: 1; min-height: 0; overflow-y: auto; touch-action: pan-y; width: min(100%, 560px); margin: 0 auto; } #rows p { text-align: center; line-height: 1.5; } #tclose { width: min(100%, 460px); margin: 0 auto; flex: none; }
+  #rows table { width: 100%; border-collapse: collapse; font-size: 15px; font-variant-numeric: tabular-nums; } #rows th { font-size: 12px; color: #e8cda8; text-align: right; padding: 4px 6px; } #rows td { padding: 9px 6px; border-top: 1px solid #5a3a24; } #rows small { display: block; font-size: 12px; color: #e8cda8; } #rows .me td { background: #5a3218; } #rows td:nth-child(4) { font-weight: 900; color: #ffd23f; }
   @media (max-height: 520px) { h1 { font-size: 56px; right: 45vw; top: 24px; } #ui { justify-content: flex-start; } #panel { width: 44vw; } #toast, #intro { top: 80px; } #shout { font-size: 72px; } .how { font-size: 12px; } .go { height: 52px; } }
   @media (prefers-reduced-motion: reduce) { * { animation-duration: .01s !important; } }
 </style>
@@ -48,8 +51,10 @@
 <div id="combo"></div><div id="pows"></div><div id="intro"></div><div id="toast"></div><div id="shout">קארטושקעס!</div>
 <div class="ctl"><button id="jump" data-a="jump">קפיצה</button><button id="mega" data-a="mega"><span>מגה</span></button><button id="fire" data-a="fire">אש!</button></div>
 <div id="ui"><div id="panel"></div></div>
+<div id="tbl"><h2>טבלת שיאים</h2><div id="rows"></div><button class="alt" id="tclose">סגירה</button></div>
 <div id="pz"><button class="go" id="resume">ממשיכים</button><button class="alt" id="quit">לתפריט</button></div>
 <div id="load">מקלפים תפוחי אדמה...</div>
+<script src="scores-config.js"></script>
 <script>
 (function () {
   const s = document.createElement('script'), box = document.getElementById('load'), fail = () => { box.innerHTML = 'הטלפון או הדפדפן הזה לא הצליח להציג תלת־ממד.<a href="../">למשחק הדינוזאור הרגיל</a>'; };
