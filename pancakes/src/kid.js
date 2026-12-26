@@ -5,7 +5,7 @@ import { blobby, mv, C } from './veg.js';
 import { FOOD } from './food.js';
 const PI = Math.PI, ss = (a, b, x) => { const t = Math.min(1, Math.max(0, (x - a) / (b - a))); return t * t * (3 - 2 * t); };
 // to add another kid: one more line here (looks) - the rig is shared
-export const HEROES = [{ id: 'lior', name: 'ליאור', perk: 'זורק מהר יותר', easy: 'ליאור זורק וקופץ לבד', rate: 1.15, dmg: 1, jump: 1.05, power: 1, syrup: '#a8500f', tie: '#e23b6a', line: 0.27,
+export const HEROES = [{ id: 'lior', name: 'ליאור', perk: 'זורק מהר יותר', small: true, easy: 'ליאור זורק וקופץ לבד', rate: 1.15, dmg: 1, jump: 1.05, power: 1, syrup: '#a8500f', tie: '#e23b6a', line: 0.27,
   skin: '#efb48c', hair: '#5a3824', hair2: '#8a5c3c', eye: '#4a2c1a', jacket: '#3f6ea8', jacket2: '#2c4f80', stitch: '#a9c6e6', shirt: '#2d3658', pants: '#c9ad8a', shoe: '#f6f4ec', knot: true },
 { id: 'orian', name: 'אוריאן', perk: 'השדרוגים שלה מחזיקים כפול', easy: 'אוריאן זורקת וקופצת לבד', rate: 1, dmg: 1, jump: 1.1, power: 2, syrup: '#e2305a', line: 0.12,
   skin: '#f0bd98', hair: '#33211a', hair2: '#6b4632', eye: '#3f2415', jacket: '#7fa3cc', jacket2: '#5d82ae', stitch: '#d9a45c', shirt: '#7fa3cc', pants: '#23222a', shoe: '#f3b6cf', sock: '#ff3d8f', coat: ['#ddb3a0', '#b07f6a'], skirt: ['#dda0dc', '#cf8fd8', '#ebb6e6'], curls: true },
