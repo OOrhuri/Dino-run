@@ -30,3 +30,9 @@ Controls: jump button / tap the screen / Space or ↑ — duck: ↓ button or ke
 - Keyboard: arrows or A/D to move, Space to jump, F to fire, E for the mega potato, P to pause.
 - Sources are in `kartoshkes/src/` (`npm i && npm run build` makes `kartoshkes/game.js`).
 - High-score table: off until `kartoshkes/scores-config.js` has a Firebase Realtime Database address. The database rules to paste are in `kartoshkes/scores-rules.json`.
+
+## פנקייקים! (Pancakes)
+
+- https://oorhuri.github.io/Dino-run/pancakes/ : throw pancakes, French toast, ice cream, waffles and crepes at vegetables. 5 sweets, 4 worlds, 8 levels, 4 bosses, and an easy mode for small children.
+- Another character = one more entry in `HEROES` in `pancakes/src/kid.js`. Own voice: `pancakes/my-shout.mp3`.
+- Sources are in `pancakes/src/` (`npm i && npm run build` makes `pancakes/game.js`).
