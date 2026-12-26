@@ -8,7 +8,7 @@ export function unlock() {
     if (!ac) {
       ac = new (window.AudioContext || window.webkitAudioContext)(); master = ac.createGain(); master.gain.value = muted ? 0 : 0.9; const c = ac.createDynamicsCompressor(); master.connect(c); c.connect(ac.destination); music = ac.createGain(); music.gain.value = 0.32; music.connect(master);
       const load = async u => { const r = await fetch(u); if (!r.ok) throw 0; return ac.decodeAudioData(await r.arrayBuffer()); };
-      load('my-shout.mp3').then(b => { own = b; }).catch(() => {}); for (const h of ['lior']) load('shout-' + h + '.mp3').then(b => { shoutBuf[h] = b; }).catch(() => {});
+      load('my-shout.mp3').then(b => { own = b; }).catch(() => {}); for (const h of ['lior', 'orian', 'orad']) load('shout-' + h + '.mp3').then(b => { shoutBuf[h] = b; }).catch(() => {});
     }
     if (ac.state === 'suspended' && !document.hidden) ac.resume();
   } catch (e) {}
