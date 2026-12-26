@@ -64,7 +64,7 @@ export function normalTex(src, k) {
 }
 export function makeMats() {
   return {
-    toy: patch(std({ roughness: 0.42 }), 'plain', { rim: 0.22 }), prop: patch(std({ roughness: 0.7 }), 'prop'), candy: patch(phy({ roughness: 0.42, clearcoat: 0.9, clearcoatRoughness: 0.08 }), 'candy', { rim: 0.1 }), glow: patch(std({ roughness: 0.2 }), 'plain', { glow: true }), flash: patch(std({ emissive: '#ffffff', emissiveIntensity: 0.9 })),
+    toy: patch(std({ roughness: 0.42 }), 'plain', { rim: 0.22 }), prop: patch(std({ roughness: 0.7 }), 'prop'), candy: patch(phy({ roughness: 0.42, clearcoat: 0.9, clearcoatRoughness: 0.08 }), 'candy', { rim: 0.1 }), glow: patch(std({ roughness: 0.2 }), 'plain', { glow: true }), flash: patch(std({ emissive: '#ffffff', emissiveIntensity: 0.3 })),
     food: patch(std({ roughness: 0.66 }), 'food', { rim: 0.12 }), veg: patch(phy({ roughness: 0.42, clearcoat: 0.85, clearcoatRoughness: 0.14 }), 'veg', { rim: 0.2 }),
     skin: patch(std({ roughness: 0.56 }), 'skin', { rim: 0.12 }), denim: patch(std({ roughness: 0.86 }), 'denim', { rim: 0.1 }), knit: patch(std({ roughness: 0.92 }), 'knit', { rim: 0.12 }), gi: patch(std({ roughness: 0.84 }), 'gi', { rim: 0.14 }), coat: patch(phy({ roughness: 0.46, sheen: 0.4, sheenRoughness: 0.4, sheenColor: new THREE.Color('#fff0e6') }), 'coat', { rim: 0.16 }),
     hair: patch(std({ roughness: 0.4 }), 'hair', { rim: 0.22 }), shoe: patch(std({ roughness: 0.5 }), 'skin', { rim: 0.1 }), metal: patch(std({ roughness: 0.28, metalness: 0.95 })), glit: patch(std({ roughness: 0.32, metalness: 0.15 }), 'glit', { rim: 0.2 }), tulle: patch(std({ roughness: 0.75, side: THREE.DoubleSide }), 'tulle', { rim: 0.25 }), eye: patch(std({ roughness: 0.06, envMapIntensity: 1.6 })),
